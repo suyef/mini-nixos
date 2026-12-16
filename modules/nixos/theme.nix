@@ -4,8 +4,19 @@
   ...
 }:
 
+let
+  # Strip legacy .pcf files so Fontconfig/fcft/Pango always resolve Tamzen's .otb (spacing=100)
+  tamzen-otb = pkgs.runCommand "tamzen-otb" { } ''
+    mkdir -p $out/share/fonts/misc $out/share/consolefonts
+    cp ${pkgs.tamzen}/share/fonts/misc/*.otb $out/share/fonts/misc/
+    cp ${pkgs.tamzen}/share/consolefonts/*.psf $out/share/consolefonts/
+  '';
+in
 {
-  fonts.fontconfig.allowBitmaps = true;
+  fonts.fontconfig = {
+    allowBitmaps = true;
+    useEmbeddedBitmaps = true;
+  };
 
   stylix = {
     enable = true;
@@ -36,15 +47,15 @@
 
     fonts = {
       monospace = {
-        package = pkgs.tamzen;
+        package = tamzen-otb;
         name = "Tamzen";
       };
       sansSerif = {
-        package = pkgs.tamzen;
+        package = tamzen-otb;
         name = "Tamzen";
       };
       serif = {
-        package = pkgs.tamzen;
+        package = tamzen-otb;
         name = "Tamzen";
       };
       emoji = {
@@ -63,9 +74,5 @@
       console.enable = true;
       fontconfig.enable = true;
     };
-  };
-
-  boot.loader.grub.theme = pkgs.callPackage ../../pkgs/grub-theme.nix {
-    colors = config.lib.stylix.colors;
   };
 }

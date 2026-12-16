@@ -53,7 +53,7 @@ in
     style = ''
       * {
         font-family: "Tamzen", "Symbols Nerd Font Mono", monospace;
-        font-size: 12pt;
+        font-size: 16px;
         border: none;
         border-radius: 0;
         min-height: 0;
