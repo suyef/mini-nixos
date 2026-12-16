@@ -7,8 +7,8 @@ in
   programs.tofi = {
     enable = true;
     settings = {
-      font = "Iosevka Custom";
-      font-size = 11;
+      font = "Tamzen";
+      font-size = 12;
       hint-font = false;
 
       width = 520;

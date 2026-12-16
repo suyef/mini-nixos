@@ -42,7 +42,6 @@
 
       pkgs = import nixpkgs {
         inherit system;
-        overlays = [ self.overlays.default ];
         config.allowUnfree = true;
       };
 
@@ -61,7 +60,6 @@
 
           modules = [
             {
-              nixpkgs.overlays = [ self.overlays.default ];
               nixpkgs.config.allowUnfree = true;
             }
 
@@ -101,14 +99,6 @@
         };
     in
     {
-      overlays.default = final: _prev: {
-        iosevka-custom = final.callPackage ./pkgs/iosevka-custom.nix { };
-      };
-
-      packages.${system} = {
-        inherit (pkgs) iosevka-custom;
-      };
-
       nixosConfigurations = rec {
         x201 = mkHost "x201";
         tpad = mkHost "tpad";

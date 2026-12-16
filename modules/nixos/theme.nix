@@ -5,6 +5,8 @@
 }:
 
 {
+  fonts.fontconfig.allowBitmaps = true;
+
   stylix = {
     enable = true;
     autoEnable = false;
@@ -34,26 +36,26 @@
 
     fonts = {
       monospace = {
-        package = pkgs.iosevka-custom;
-        name = "Iosevka Custom";
+        package = pkgs.tamzen;
+        name = "Tamzen";
       };
       sansSerif = {
-        package = pkgs.iosevka-custom;
-        name = "Iosevka Custom";
+        package = pkgs.tamzen;
+        name = "Tamzen";
       };
       serif = {
-        package = pkgs.iosevka-custom;
-        name = "Iosevka Custom";
+        package = pkgs.tamzen;
+        name = "Tamzen";
       };
       emoji = {
         package = pkgs.nerd-fonts.symbols-only;
         name = "Symbols Nerd Font Mono";
       };
       sizes = {
-        applications = 10;
-        desktop = 10;
-        popups = 10;
-        terminal = 11;
+        applications = 12;
+        desktop = 12;
+        popups = 12;
+        terminal = 12;
       };
     };
 

@@ -8,9 +8,9 @@ An ultra-minimal, pure-Wayland (zero Xorg, zero XWayland), battery- and memory-o
 
 | Layer | Choice | Why |
 | :--- | :--- | :--- |
-| **Bootloader** | **GRUB** (Legacy BIOS) | Supports BIOS boot without an EFI `/boot` partition, with a custom `Wired MAGI` CRT theme and `Iosevka Custom` PF2 fonts |
+| **Bootloader** | **GRUB** (Legacy BIOS) | Supports BIOS boot without an EFI `/boot` partition, with a custom `Wired MAGI` CRT theme and `Tamzen` PF2 fonts |
 | **Compositor** | **MangoWC** (`mangowm/mango`) | Small C dynamic tiling compositor (`tile`, `grid`, `monocle`) with smooth low-overhead animations, `blur = 0` for Ironlake GLES 2.0, XWayland off |
-| **Terminal** | **`foot`** (`foot --server` + `footclient`) | Pure Wayland SHM (zero GPU context), `Iosevka Custom` ligatures, Sixel, scrollback, Stylix target |
+| **Terminal** | **`foot`** (`foot --server` + `footclient`) | Pure Wayland SHM (zero GPU context), `Tamzen` bitmap font, Sixel, scrollback, Stylix target |
 | **Launcher** | **`tofi`** | ~4 MB C Wayland SHM, sharp `0px` dual-border CRT modal wired to Stylix |
 | **Status Bar** | **`waybar`** | Minimal `0px` MAGI strip (`ext/workspaces`, memory, battery, clock) with relaxed polling |
 | **Notifications & Lock** | **`mako`**, **`swaylock`**, **`swayidle`** + **`wlopm`** | Tiny C Wayland daemons with automatic display sleep on idle |
@@ -28,8 +28,7 @@ An ultra-minimal, pure-Wayland (zero Xorg, zero XWayland), battery- and memory-o
 .
 ├── flake.nix                            # Inputs (nixpkgs, home-manager, nixvim, stylix, mango), devShells
 ├── pkgs/
-│   ├── grub-theme.nix                   # Custom Wired MAGI GRUB theme (PF2 fonts + CRT slices)
-│   └── iosevka-custom.nix               # Custom Iosevka font build plan
+│   └── grub-theme.nix                   # Custom Wired MAGI GRUB theme (Tamzen PF2 fonts + CRT slices)
 ├── hosts/default/
 │   ├── configuration.nix                # GRUB Legacy BIOS boot, user, timezone, locale
 │   └── hardware-configuration.nix       # Placeholder — replace on target machine

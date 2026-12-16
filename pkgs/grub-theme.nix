@@ -3,7 +3,7 @@
   stdenvNoCC,
   grub2,
   python3Minimal,
-  iosevka-custom,
+  tamzen,
   colors,
 }:
 
@@ -11,7 +11,7 @@ let
   themeTxt = ''
     desktop-color: "#${colors.base00}"
     title-text: ""
-    terminal-font: "Iosevka 14"
+    terminal-font: "Tamzen 16"
     terminal-left: "0"
     terminal-top: "0"
     terminal-width: "100%"
@@ -23,7 +23,7 @@ let
       width = 70%
       align = "left"
       text = "MAGI // WIRED SYSTEM LOADER"
-      font = "Iosevka Bold 22"
+      font = "Tamzen Bold 20"
       color = "#${colors.base0D}"
     }
 
@@ -33,7 +33,7 @@ let
       width = 70%
       align = "left"
       text = "NODE: THINKPAD X201   //   MODE: NORMAL   //   STATUS: READY"
-      font = "Iosevka 14"
+      font = "Tamzen 16"
       color = "#${colors.base0B}"
     }
 
@@ -42,11 +42,11 @@ let
       top = 26%
       width = 70%
       height = 48%
-      item_font = "Iosevka 16"
-      selected_item_font = "Iosevka Bold 16"
+      item_font = "Tamzen 16"
+      selected_item_font = "Tamzen Bold 16"
       item_color = "#${colors.base05}"
       selected_item_color = "#${colors.base00}"
-      item_height = 32
+      item_height = 30
       item_padding = 12
       item_spacing = 6
       icon_width = 0
@@ -63,7 +63,7 @@ let
       top = 78%
       width = 70%
       height = 24
-      font = "Iosevka 14"
+      font = "Tamzen 16"
       text = "AUTO-BOOT IN %dS"
       text_color = "#${colors.base05}"
       fg_color = "#${colors.base0D}"
@@ -77,7 +77,7 @@ let
       width = 70%
       align = "left"
       text = "[UP/DOWN] SELECT    [ENTER] BOOT    [E] EDIT    [C] CONSOLE"
-      font = "Iosevka 14"
+      font = "Tamzen 16"
       color = "#${colors.base03}"
     }
   '';
@@ -126,15 +126,21 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     mkdir -p $out
 
-    regular_ttf=$(find ${iosevka-custom}/share/fonts -type f -iname '*regular*.ttf' ! -iname '*condensed*' | head -n1)
-    [ -n "$regular_ttf" ] || regular_ttf=$(find ${iosevka-custom}/share/fonts -type f -iname '*.ttf' | head -n1)
-    bold_ttf=$(find ${iosevka-custom}/share/fonts -type f -iname '*bold*.ttf' ! -iname '*condensed*' ! -iname '*italic*' | head -n1)
-    [ -n "$bold_ttf" ] || bold_ttf="$regular_ttf"
+    pick_font() {
+      local pattern="$1"
+      find ${tamzen}/share/fonts -type f \( -name "$pattern.otb" -o -name "$pattern.bdf" -o -name "$pattern.ttf" \) | head -n1
+    }
 
-    grub-mkfont --name="Iosevka 14" --size=14 -o $out/iosevka-14.pf2 "$regular_ttf"
-    grub-mkfont --name="Iosevka 16" --size=16 -o $out/iosevka-16.pf2 "$regular_ttf"
-    grub-mkfont --name="Iosevka Bold 16" --size=16 -o $out/iosevka-bold-16.pf2 "$bold_ttf"
-    grub-mkfont --name="Iosevka Bold 22" --size=22 -o $out/iosevka-bold-22.pf2 "$bold_ttf"
+    reg16=$(pick_font "Tamzen8x16r")
+    [ -n "$reg16" ] || reg16=$(find ${tamzen}/share/fonts -type f \( -name '*.otb' -o -name '*.bdf' -o -name '*.ttf' \) | head -n1)
+    bold16=$(pick_font "Tamzen8x16b")
+    [ -n "$bold16" ] || bold16="$reg16"
+    bold20=$(pick_font "Tamzen10x20b")
+    [ -n "$bold20" ] || bold20="$bold16"
+
+    grub-mkfont --name="Tamzen 16" -o $out/tamzen-16.pf2 "$reg16"
+    grub-mkfont --name="Tamzen Bold 16" -o $out/tamzen-bold-16.pf2 "$bold16"
+    grub-mkfont --name="Tamzen Bold 20" -o $out/tamzen-bold-20.pf2 "$bold20"
 
     python3 -c ${lib.escapeShellArg genAssets} "$out"
 

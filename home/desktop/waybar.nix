@@ -52,8 +52,8 @@ in
 
     style = ''
       * {
-        font-family: "Iosevka Custom", "Symbols Nerd Font Mono", monospace;
-        font-size: 10pt;
+        font-family: "Tamzen", "Symbols Nerd Font Mono", monospace;
+        font-size: 12pt;
         border: none;
         border-radius: 0;
         min-height: 0;

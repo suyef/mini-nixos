@@ -26,6 +26,8 @@
   console = {
     earlySetup = true;
     keyMap = "us";
+    font = "${pkgs.tamzen}/share/consolefonts/Tamzen8x16.psf";
+    packages = [ pkgs.tamzen ];
   };
 
   users.users.${user} = {
