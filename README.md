@@ -1,22 +1,24 @@
-# Minimal NixOS Flake Template (bspwm + sxbar + dmenu + Nixvim + AI Dev)
+# Minimal ThinkPad X201 NixOS Flake (Wayland + MangoWC + Stylix + Nixvim + AI Dev)
 
-An ultra-minimal, battery- and memory-optimized NixOS Flake template configured declaratively with **Home Manager** and **Nixvim**. Designed to drop onto any laptop or workstation by replacing a single `hardware-configuration.nix` file.
+An ultra-minimal, pure-Wayland (zero Xorg, zero XWayland), battery- and memory-optimized NixOS Flake template tailored for a **ThinkPad X201** (Legacy BIOS, Intel Arrandale + Ironlake Gen 5).
 
 ---
 
-## Architecture & Low-Memory / Battery Choices
+## Architecture & ThinkPad X201 Choices
 
 | Layer | Choice | Why |
 | :--- | :--- | :--- |
-| **Window Manager** | `bspwm` + `sxhkd` | Tiny C X11 binaries (~5 MB RAM combined), zero idle wakeups |
-| **Status Bar** | `sxbar` (built from `uint23/sxbar` flake input) | Suckless-inspired C bar, auto-pinned in `flake.lock` with no manual hashes |
-| **Launcher / Terminal** | Patched `dmenu` (`dmenu-flexipatch`) + patched `st` (`st-flexipatch`) | Fuzzy/centered/bordered `dmenu` + full-featured `st` (ligatures, reflow/scrollback, sixel, undercurl, wide glyphs, Xresources) with minimal RAM and zero GPU idle wakeups |
-| **Login** | Direct TTY1 `startx` | Eliminates GDM/SDDM/LightDM (~30–100 MB RAM saved) |
-| **Networking** | `iwd` + `systemd-networkd` + `resolved` | ~4 MB RAM total (replaces NetworkManager + `wpa_supplicant` + ModemManager) |
-| **Power & Memory** | `TLP` + `PowerTOP` + `thermald` + `zramSwap` (zstd) + `earlyoom` | Deep C-states, turbo boost disabled on battery, compressed RAM swap, batched disk writes |
-| **Theming** | **Stylix** (`Wired MAGI` Base16) | Diegetic 90s CRT / *Lain* / *Evangelion* MAGI palette (phosphor black, warm cream text, MAGI amber, NERV crimson, oscilloscope green, muted violet) applied system-wide across Limine, TTY, `bspwm`, `sxbar`, `dmenu`, `st`, `dunst`, `tmux`, `fzf`, and Neovim |
-| **Editor** | Neovim via **Nixvim** | `blink.cmp`, native LSP (lazy per filetype), `fzf-lua`, `oil.nvim`, `mini.nvim`, `codecompanion.nvim` |
-| **AI Dev Stack** | `codecompanion.nvim`, `claude-code`, `opencode`, `aider-chat`, `aichat`, `uv`, `direnv` | API-first (zero idle background LLM daemons); per-project Nix `devShells` for Python/ML |
+| **Bootloader** | **Limine** (Legacy BIOS) | Supports BIOS boot without an EFI `/boot` partition, themed in `Wired MAGI` |
+| **Compositor** | **MangoWC** (`mangowm/mango`) | Small C dynamic tiling compositor (`tile`, `dwindle`, `monocle`) with smooth low-overhead animations, `blur = 0` for Ironlake GLES 2.0, XWayland off |
+| **Terminal** | **`foot`** (`foot --server` + `footclient`) | Pure Wayland SHM (zero GPU context), `Iosevka Custom` ligatures, Sixel, scrollback, Stylix target |
+| **Launcher** | **`tofi`** | ~4 MB C Wayland SHM, sharp `0px` dual-border CRT modal wired to Stylix |
+| **Status Bar** | **`waybar`** | Minimal `0px` MAGI strip (`ext/workspaces`, memory, battery, clock) with relaxed polling |
+| **Notifications & Lock** | **`mako`**, **`swaylock`**, **`swayidle`** + **`wlopm`** | Tiny C Wayland daemons with automatic display sleep on idle |
+| **Login** | Direct TTY1 `exec mango` | Zero display manager RAM overhead |
+| **Networking** | `iwd` + `systemd-networkd` + `resolved` | ~4 MB RAM total |
+| **Power & Memory** | `TLP` (X201 `ondemand`/`powersave`, SATA DIPM, battery thresholds) + `powertop` + `zramSwap` + `earlyoom` | Tuned for 1st-gen Core + SATA SSD + Intel i915 FBC |
+| **Theming** | **Stylix** (`Wired MAGI` Base16) | Diegetic 90s CRT / *Lain* / *Evangelion* MAGI palette across Limine, TTY, MangoWC, Waybar, Foot, Tofi, Mako, Swaylock, Tmux, Fzf, and Neovim |
+| **Editor & AI Dev** | **Nixvim** (`blink.cmp`, lazy LSP, `fzf-lua`, `oil`, `codecompanion`) + `claude-code`, `opencode`, `aider-chat`, `aichat`, `uv` | Zero idle background LLM daemons; on-demand `ai-python` dev shell |
 
 ---
 
@@ -24,124 +26,66 @@ An ultra-minimal, battery- and memory-optimized NixOS Flake template configured 
 
 ```text
 .
-├── flake.nix                            # Inputs, overlays (iosevka-custom, sxbar, st, dmenu), Stylix, devShells
+├── flake.nix                            # Inputs (nixpkgs, home-manager, nixvim, stylix, mango), devShells
 ├── pkgs/
-│   ├── dmenu.nix                        # Patched dmenu-flexipatch derivation
-│   ├── iosevka-custom.nix               # Custom Iosevka font build plan
-│   ├── st.nix                           # Full-featured st-flexipatch derivation
-│   └── sxbar.nix                        # Derivation for uint23/sxbar
+│   └── iosevka-custom.nix               # Custom Iosevka font build plan
 ├── hosts/default/
-│   ├── configuration.nix                # Bootloader, user, timezone, locale
+│   ├── configuration.nix                # Limine Legacy BIOS boot, user, timezone, locale
 │   └── hardware-configuration.nix       # Placeholder — replace on target machine
 ├── modules/nixos/
 │   ├── minimal.nix                      # Stripped closure, ZRAM, earlyoom, journal caps, nix-ld
-│   ├── power.nix                        # TLP, powertop, thermald, kernel power params
+│   ├── power.nix                        # ThinkPad X201 TLP, powertop, SATA/i915 power params
 │   ├── networking.nix                   # iwd + systemd-networkd + systemd-resolved
-│   ├── x11.nix                          # Minimal Xorg + startx, PipeWire
-│   └── theme.nix                        # Stylix Wired/MAGI Base16 theme & fonts
+│   ├── wayland.nix                      # Pure Wayland, MangoWC, Ironlake i965 VA-API, PipeWire
+│   └── theme.nix                        # Stylix Wired/MAGI Base16 theme, Limine styling & fonts
 └── home/
-    ├── default.nix                      # Home Manager entry point
-    ├── desktop/                         # .xinitrc, bspwm, sxhkd, sxbar, dmenu, st, dunst
-    ├── shell/                           # Minimal bash, tmux, git, direnv, fzf, rg, fd, xh
+    ├── default.nix                      # Home Manager entry point & Stylix targets
+    ├── desktop/                         # mango.nix, foot.nix, tofi.nix, waybar.nix, mako, swaylock
+    ├── shell/                           # Minimal bash (TTY1 exec mango), tmux, git, direnv, fzf, rg, fd, xh
     ├── nixvim/                          # Nixvim IDE + CodeCompanion AI setup
     └── ai/                              # claude-code, opencode, aider-chat, aichat, uv, env template
 ```
 
 ---
 
-## Quickstart on Any Machine
+## Quickstart on ThinkPad X201
 
-1. **Customize defaults** in `flake.nix` (`user`, `host`, `system`, `stateVersion`) and `hosts/default/configuration.nix` (`time.timeZone`, `i18n.defaultLocale`).
-
-2. **Replace the placeholder hardware configuration** on your target machine:
+1. **Customize defaults** in `flake.nix` (`user`, `stateVersion`) and `hosts/default/configuration.nix` (`boot.loader.limine.biosDevice`, `time.timeZone`).
+2. **Replace the placeholder hardware config**:
    ```bash
-   # On a fresh NixOS installer or existing NixOS system:
    nixos-generate-config --show-hardware-config > hosts/default/hardware-configuration.nix
    ```
-   *(Optional)* Add `noatime` to your `/` mount options and uncomment your CPU microcode (`intel` or `amd`).
-
-3. **Initialize git** (Nix flakes only see tracked files):
+3. **Stage files & switch**:
    ```bash
-   git init && git add .
+   git add .
+   sudo nixos-rebuild switch --flake .#x201
    ```
-
-4. **Build and switch**:
-   ```bash
-   sudo nixos-rebuild switch --flake .#tpad
-   ```
-   *(Available attributes: `tpad`, `default`, `minimal`, `nixos`, `tuna` — add your own hostname under `nixosConfigurations` in `flake.nix` if using bare `--flake .`.)*
-
-5. **Set your user password** (on a fresh install):
-   ```bash
-   sudo passwd dev
-   ```
-
-6. **Connect to Wi-Fi** using `iwctl`:
-   ```bash
-   iwctl station wlan0 scan
-   iwctl station wlan0 get-networks
-   iwctl station wlan0 connect "<SSID>"
-   ```
-
-7. **Log in on TTY1** — `startx` launches `bspwm`, `sxhkd`, and `sxbar` automatically.
-
----
-
-## AI Dev Setup
-
-1. **Configure API keys** (kept outside `/nix/store`):
-   ```bash
-   cp ~/.config/ai/env.example ~/.config/ai/env
-   chmod 600 ~/.config/ai/env
-   nvim ~/.config/ai/env
-   ```
-   Uncomment the provider keys you use (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`). Bash loads them automatically and passes them to Neovim (`CodeCompanion`), `claude`, `opencode`, `aider`, and `aichat`.
-
-2. **Python / ML isolated dev shell** (with `uv` + C++ runtime libs wired for native wheels):
-   ```bash
-   nix develop .#ai-python
-   uv venv && source .venv/bin/activate
-   ```
-
-3. **On-demand local LLMs** (zero idle RAM/battery cost):
-   ```bash
-   nix run nixpkgs#llama-cpp -- -hf <org/repo> -p "Explain Nix flakes in 3 bullets"
-   ```
+4. **Log in as `dev` on TTY1** — `mango` launches automatically.
 
 ---
 
 ## Keybindings
 
-### Desktop (`bspwm` + `sxhkd`)
+### Desktop (`MangoWC`)
 | Shortcut | Action |
 | :--- | :--- |
-| `Super + Enter` | Open terminal (`st`) |
-| `Super + d` | Application launcher (`dmenu`) |
+| `Super + Enter` | Open terminal (`footclient`) |
+| `Super + d` | Application launcher (`tofi`) |
 | `Super + Shift + a` | Launch OpenCode AI terminal |
-| `Super + h/j/k/l` | Focus window (vim directions) |
+| `Super + h/j/k/l` | Focus window |
 | `Super + Shift + h/j/k/l` | Swap window |
-| `Super + 1..6` / `Shift + 1..6` | Switch / move window to workspace |
-| `Super + q` / `Shift + q` | Close / force-kill window |
-| `Super + f` / `t` / `s` / `m` | Fullscreen / tiled / floating / monocle |
-| `Super + Shift + x` | Lock screen (`slock`) |
-| `Super + Alt + r` / `q` | Reload / quit `bspwm` |
-| `Print` / `Super + Print` | Full / region screenshot to clipboard |
+| `Super + 1..6` / `Shift + 1..6` | Switch / move window to tag |
+| `Super + t` / `w` / `m` | `tile` / `dwindle` / `monocle` dynamic layouts |
+| `Super + s` / `f` | Toggle floating / fullscreen |
+| `Super + q` | Close window |
+| `Super + Shift + x` | Lock screen (`swaylock`) |
+| `Super + Alt + r` / `q` | Reload / quit `mango` |
+| `Print` / `Super + Print` | Full / region screenshot to Wayland clipboard |
 
 ### Neovim (Leader = `Space`)
 | Shortcut | Action |
 | :--- | :--- |
-| `<leader>ac` | Toggle CodeCompanion AI Chat |
-| `<leader>ai` | Inline AI edit (normal or visual selection) |
-| `<leader>aa` | AI Actions menu |
+| `<leader>ac` / `ai` / `aa` | CodeCompanion AI Chat / Inline Edit / Actions |
 | `<leader>ff` / `fg` / `fb` | Find files / live grep / buffers (`fzf-lua`) |
 | `-` | Open directory buffer (`oil.nvim`) |
-| `gd` / `gr` / `K` | Go to definition / references / hover |
-| `<leader>rn` / `ca` | LSP rename / code actions |
-
----
-
-## Battery Tuning Tips
-
-- Check live discharge wattage & tunables on battery with `sudo powertop`.
-- If you're on a ThinkPad (or other laptop supporting charge thresholds), uncomment `START_CHARGE_THRESH_BAT0` / `STOP_CHARGE_THRESH_BAT0` in `modules/nixos/power.nix`.
-- If you want Bluetooth later, flip `hardware.bluetooth.enable = true;` in `modules/nixos/power.nix`.
+| `gd` / `gr` / `K` / `<leader>rn` / `ca` | LSP definition / references / hover / rename / code actions |

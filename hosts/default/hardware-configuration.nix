@@ -11,14 +11,14 @@
   ];
 
   boot.initrd.availableKernelModules = [
-    "xhci_pci"
+    "ehci_pci"
     "ahci"
-    "nvme"
-    "usb_storage"
     "sd_mod"
+    "sdhci_pci"
+    "usb_storage"
   ];
   boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
   fileSystems."/" = {
@@ -27,17 +27,9 @@
     options = [ "noatime" ];
   };
 
-  fileSystems."/boot" = {
-    device = "/dev/disk/by-label/boot";
-    fsType = "vfat";
-    options = [
-      "fmask=0077"
-      "dmask=0077"
-    ];
-  };
-
   swapDevices = [ ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault true;
   hardware.enableRedistributableFirmware = lib.mkDefault true;
 }

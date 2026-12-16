@@ -20,18 +20,18 @@
     sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
-      TERMINAL = "st";
+      TERMINAL = "footclient";
       PAGER = "less -R";
     };
   };
 
   stylix.targets = {
-    bspwm.enable = true;
-    dunst.enable = true;
+    foot.enable = true;
     fzf.enable = true;
+    mako.enable = true;
     nixvim.enable = true;
+    swaylock.enable = true;
     tmux.enable = true;
-    xresources.enable = true;
   };
 
   xdg.enable = true;

@@ -25,8 +25,8 @@
     };
 
     profileExtra = ''
-      if [ -z "''${DISPLAY:-}" ] && [ "$(tty)" = "/dev/tty1" ]; then
-        exec startx
+      if [ -z "''${WAYLAND_DISPLAY:-}" ] && [ "$(tty)" = "/dev/tty1" ]; then
+        exec mango
       fi
     '';
 
@@ -52,7 +52,7 @@
     historyLimit = 10000;
 
     extraConfig = ''
-      set -ag terminal-overrides ",st-256color:RGB,xterm-256color:RGB"
+      set -ag terminal-overrides ",foot:RGB,xterm-256color:RGB"
       set -g renumber-windows on
       set -g status-position bottom
 

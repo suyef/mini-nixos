@@ -10,13 +10,14 @@
   boot.loader = {
     limine = {
       enable = true;
-      efiSupport = true;
+      efiSupport = false;
+      biosSupport = true;
+      biosDevice = "/dev/sda";
       maxGenerations = 5;
       extraConfig = ''
         remember_last_entry: yes
       '';
     };
-    efi.canTouchEfiVariables = true;
     timeout = 2;
   };
 

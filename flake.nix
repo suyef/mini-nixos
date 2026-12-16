@@ -1,5 +1,5 @@
 {
-  description = "Minimal NixOS flake with Home Manager, Nixvim, Stylix, bspwm, sxbar, dmenu, and AI dev tools";
+  description = "flaked";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -19,19 +19,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    sxbar-src = {
-      url = "github:uint23/sxbar";
-      flake = false;
-    };
-
-    st-flexipatch-src = {
-      url = "github:bakkeby/st-flexipatch";
-      flake = false;
-    };
-
-    dmenu-flexipatch-src = {
-      url = "github:bakkeby/dmenu-flexipatch";
-      flake = false;
+    mango = {
+      url = "github:mangowm/mango";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
 
@@ -42,14 +32,12 @@
       home-manager,
       nixvim,
       stylix,
-      sxbar-src,
-      st-flexipatch-src,
-      dmenu-flexipatch-src,
+      mango,
       ...
     }@inputs:
     let
       system = "x86_64-linux";
-      user = "dev";
+      user = "sf";
       stateVersion = "25.11";
 
       pkgs = import nixpkgs {
@@ -78,6 +66,7 @@
             }
 
             stylix.nixosModules.stylix
+            mango.nixosModules.mango
 
             ./hosts/default/hardware-configuration.nix
             ./hosts/default/configuration.nix
@@ -85,7 +74,7 @@
             ./modules/nixos/minimal.nix
             ./modules/nixos/power.nix
             ./modules/nixos/networking.nix
-            ./modules/nixos/x11.nix
+            ./modules/nixos/wayland.nix
             ./modules/nixos/theme.nix
 
             home-manager.nixosModules.home-manager
@@ -103,6 +92,7 @@
                 };
                 sharedModules = [
                   nixvim.homeModules.nixvim
+                  mango.hmModules.mango
                 ];
                 users.${user} = import ./home;
               };
@@ -113,23 +103,16 @@
     {
       overlays.default = final: _prev: {
         iosevka-custom = final.callPackage ./pkgs/iosevka-custom.nix { };
-        sxbar = final.callPackage ./pkgs/sxbar.nix { src = sxbar-src; };
-        st = final.callPackage ./pkgs/st.nix { src = st-flexipatch-src; };
-        dmenu = final.callPackage ./pkgs/dmenu.nix { src = dmenu-flexipatch-src; };
       };
 
       packages.${system} = {
-        inherit (pkgs)
-          iosevka-custom
-          sxbar
-          st
-          dmenu
-          ;
+        inherit (pkgs) iosevka-custom;
       };
 
       nixosConfigurations = rec {
+        x201 = mkHost "x201";
         tpad = mkHost "tpad";
-        default = tpad;
+        default = x201;
         minimal = mkHost "minimal";
         nixos = mkHost "nixos";
         tuna = mkHost "tuna";
