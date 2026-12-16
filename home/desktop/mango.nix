@@ -27,17 +27,17 @@ in
       blur = 0;
       shadows = 0;
       border_radius = 0;
-      borderpx = 2;
-      gappih = 6;
-      gappiv = 6;
-      gappoh = 6;
-      gappov = 6;
-      smartgaps = 0;
+      border_px = 2;
+      gap_inner_horizontal = 6;
+      gap_inner_vertical = 6;
+      gap_outer_horizontal = 6;
+      gap_outer_vertical = 6;
+      smart_gaps = 0;
 
-      rootcolor = "0x${c.base00}ff";
-      bordercolor = "0x${c.base02}ff";
-      focuscolor = "0x${c.base0D}ff";
-      urgentcolor = "0x${c.base08}ff";
+      root_color = "0x${c.base00}ff";
+      border_color = "0x${c.base02}ff";
+      focus_color = "0x${c.base0D}ff";
+      urgent_color = "0x${c.base08}ff";
       focused_opacity = 1.0;
       unfocused_opacity = 0.92;
 
@@ -50,8 +50,8 @@ in
       animation_duration_move = 180;
       animation_duration_tag = 180;
 
-      default_mfact = 0.55;
-      default_nmaster = 1;
+      default_master_factor = 0.55;
+      default_master_count = 1;
       new_is_master = 1;
 
       xkb_rules_layout = "us";
@@ -59,11 +59,10 @@ in
       repeat_rate = 40;
       repeat_delay = 250;
       tap_to_click = 1;
-      natural_scrolling = 1;
-      disable_while_typing = 1;
-      sloppyfocus = 1;
+      trackpad_natural_scrolling = 1;
+      sloppy_focus = 1;
 
-      tagrule = [
+      tag_rule = [
         "id:1,layout_name:tile"
         "id:2,layout_name:tile"
         "id:3,layout_name:tile"
@@ -93,24 +92,24 @@ in
         "SUPER+SHIFT,l,exchange_client,right"
 
         "SUPER,t,setlayout,tile"
-        "SUPER,w,setlayout,dwindle"
+        "SUPER,g,setlayout,grid"
         "SUPER,m,setlayout,monocle"
         "SUPER,s,togglefloating"
         "SUPER,f,togglefullscreen"
 
-        "SUPER,1,view,1,0"
-        "SUPER,2,view,2,0"
-        "SUPER,3,view,3,0"
-        "SUPER,4,view,4,0"
-        "SUPER,5,view,5,0"
-        "SUPER,6,view,6,0"
+        "SUPER,1,view,1"
+        "SUPER,2,view,2"
+        "SUPER,3,view,3"
+        "SUPER,4,view,4"
+        "SUPER,5,view,5"
+        "SUPER,6,view,6"
 
-        "SUPER+SHIFT,1,tag,1,0"
-        "SUPER+SHIFT,2,tag,2,0"
-        "SUPER+SHIFT,3,tag,3,0"
-        "SUPER+SHIFT,4,tag,4,0"
-        "SUPER+SHIFT,5,tag,5,0"
-        "SUPER+SHIFT,6,tag,6,0"
+        "SUPER+SHIFT,1,tag,1"
+        "SUPER+SHIFT,2,tag,2"
+        "SUPER+SHIFT,3,tag,3"
+        "SUPER+SHIFT,4,tag,4"
+        "SUPER+SHIFT,5,tag,5"
+        "SUPER+SHIFT,6,tag,6"
 
         "NONE,XF86AudioRaiseVolume,spawn,wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+"
         "NONE,XF86AudioLowerVolume,spawn,wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
@@ -118,8 +117,8 @@ in
         "NONE,XF86AudioMicMute,spawn,wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
         "NONE,XF86MonBrightnessUp,spawn,brightnessctl set +5%"
         "NONE,XF86MonBrightnessDown,spawn,brightnessctl set 5%-"
-        "NONE,Print,spawn,sh -c 'grim - | wl-copy'"
-        "SUPER,Print,spawn,sh -c 'grim -g \"$(slurp)\" - | wl-copy'"
+        "NONE,Print,spawn_shell,grim - | wl-copy"
+        "SUPER,Print,spawn_shell,grim -g \"$(slurp)\" - | wl-copy"
       ];
     };
   };

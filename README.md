@@ -9,7 +9,7 @@ An ultra-minimal, pure-Wayland (zero Xorg, zero XWayland), battery- and memory-o
 | Layer | Choice | Why |
 | :--- | :--- | :--- |
 | **Bootloader** | **Limine** (Legacy BIOS) | Supports BIOS boot without an EFI `/boot` partition, themed in `Wired MAGI` |
-| **Compositor** | **MangoWC** (`mangowm/mango`) | Small C dynamic tiling compositor (`tile`, `dwindle`, `monocle`) with smooth low-overhead animations, `blur = 0` for Ironlake GLES 2.0, XWayland off |
+| **Compositor** | **MangoWC** (`mangowm/mango`) | Small C dynamic tiling compositor (`tile`, `grid`, `monocle`) with smooth low-overhead animations, `blur = 0` for Ironlake GLES 2.0, XWayland off |
 | **Terminal** | **`foot`** (`foot --server` + `footclient`) | Pure Wayland SHM (zero GPU context), `Iosevka Custom` ligatures, Sixel, scrollback, Stylix target |
 | **Launcher** | **`tofi`** | ~4 MB C Wayland SHM, sharp `0px` dual-border CRT modal wired to Stylix |
 | **Status Bar** | **`waybar`** | Minimal `0px` MAGI strip (`ext/workspaces`, memory, battery, clock) with relaxed polling |
@@ -75,7 +75,7 @@ An ultra-minimal, pure-Wayland (zero Xorg, zero XWayland), battery- and memory-o
 | `Super + h/j/k/l` | Focus window |
 | `Super + Shift + h/j/k/l` | Swap window |
 | `Super + 1..6` / `Shift + 1..6` | Switch / move window to tag |
-| `Super + t` / `w` / `m` | `tile` / `dwindle` / `monocle` dynamic layouts |
+| `Super + t` / `g` / `m` | `tile` / `grid` / `monocle` dynamic layouts |
 | `Super + s` / `f` | Toggle floating / fullscreen |
 | `Super + q` | Close window |
 | `Super + Shift + x` | Lock screen (`swaylock`) |
