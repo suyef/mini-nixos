@@ -25,8 +25,8 @@
     };
 
     extraConfig = ''
-      for m in $(bspc query -M --names); do
-        bspc monitor "$m" -d 1 2 3 4 5 6
+      for m in $(${pkgs.bspwm}/bin/bspc query -M --names); do
+        ${pkgs.bspwm}/bin/bspc monitor "$m" -d 1 2 3 4 5 6
       done
 
       ${pkgs.procps}/bin/pkill -x sxhkd || true

@@ -25,6 +25,14 @@ in
     "st.alpha" = "1.0";
   };
 
+  home.file.".xserverrc" = {
+    executable = true;
+    text = ''
+      #!/bin/sh
+      exec /etc/X11/xinit/xserverrc -keeptty "$@" "vt''${XDG_VTNR:-1}"
+    '';
+  };
+
   xsession = {
     enable = true;
     scriptPath = ".xinitrc";

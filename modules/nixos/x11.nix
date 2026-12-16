@@ -6,7 +6,11 @@
   services.xserver = {
     enable = true;
     autorun = false;
-    displayManager.startx.enable = true;
+    exportConfiguration = true;
+    displayManager.startx = {
+      enable = true;
+      generateScript = true;
+    };
     windowManager.bspwm.enable = true;
     xkb = {
       layout = "us";
