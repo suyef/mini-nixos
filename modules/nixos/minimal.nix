@@ -59,8 +59,6 @@
 
   services.udisks2.enable = false;
   services.gvfs.enable = false;
-  xdg.sounds.enable = false;
-  xdg.icons.enable = false;
 
   programs.nix-ld = {
     enable = true;
