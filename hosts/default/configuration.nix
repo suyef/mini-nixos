@@ -8,12 +8,16 @@
 
 {
   boot.loader = {
-    systemd-boot = {
+    limine = {
       enable = true;
-      configurationLimit = 5;
+      efiSupport = true;
+      maxGenerations = 5;
+      extraConfig = ''
+        remember_last_entry: yes
+      '';
     };
     efi.canTouchEfiVariables = true;
-    timeout = 1;
+    timeout = 2;
   };
 
   networking.hostName = host;

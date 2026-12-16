@@ -1,5 +1,13 @@
-{ pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
+let
+  c = config.lib.stylix.colors;
+in
 {
   stylix = {
     enable = true;
@@ -56,6 +64,40 @@
     targets = {
       console.enable = true;
       fontconfig.enable = true;
+    };
+  };
+
+  boot.loader.limine.style = {
+    backdrop = c.base00;
+    interface = {
+      branding = "MAGI // WIRED SYSTEM LOADER";
+      brandingColor = c.base0D;
+    };
+    graphicalTerminal = {
+      background = "ff${c.base00}";
+      foreground = c.base05;
+      brightBackground = c.base01;
+      brightForeground = c.base0D;
+      palette = lib.concatStringsSep ";" [
+        c.base00
+        c.base08
+        c.base0B
+        c.base0A
+        c.base0D
+        c.base0E
+        c.base0C
+        c.base05
+      ];
+      brightPalette = lib.concatStringsSep ";" [
+        c.base03
+        c.base08
+        c.base0B
+        c.base0A
+        c.base0D
+        c.base0E
+        c.base0C
+        c.base07
+      ];
     };
   };
 }

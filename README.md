@@ -14,7 +14,7 @@ An ultra-minimal, battery- and memory-optimized NixOS Flake template configured 
 | **Login** | Direct TTY1 `startx` | Eliminates GDM/SDDM/LightDM (~30–100 MB RAM saved) |
 | **Networking** | `iwd` + `systemd-networkd` + `resolved` | ~4 MB RAM total (replaces NetworkManager + `wpa_supplicant` + ModemManager) |
 | **Power & Memory** | `TLP` + `PowerTOP` + `thermald` + `zramSwap` (zstd) + `earlyoom` | Deep C-states, turbo boost disabled on battery, compressed RAM swap, batched disk writes |
-| **Theming** | **Stylix** (`Wired MAGI` Base16) | Diegetic 90s CRT / *Lain* / *Evangelion* MAGI palette (phosphor black, warm cream text, MAGI amber, NERV crimson, oscilloscope green, muted violet) applied system-wide across TTY, `bspwm`, `sxbar`, `dmenu`, `st`, `dunst`, `tmux`, `fzf`, and Neovim |
+| **Theming** | **Stylix** (`Wired MAGI` Base16) | Diegetic 90s CRT / *Lain* / *Evangelion* MAGI palette (phosphor black, warm cream text, MAGI amber, NERV crimson, oscilloscope green, muted violet) applied system-wide across Limine, TTY, `bspwm`, `sxbar`, `dmenu`, `st`, `dunst`, `tmux`, `fzf`, and Neovim |
 | **Editor** | Neovim via **Nixvim** | `blink.cmp`, native LSP (lazy per filetype), `fzf-lua`, `oil.nvim`, `mini.nvim`, `codecompanion.nvim` |
 | **AI Dev Stack** | `codecompanion.nvim`, `claude-code`, `opencode`, `aider-chat`, `aichat`, `uv`, `direnv` | API-first (zero idle background LLM daemons); per-project Nix `devShells` for Python/ML |
 
