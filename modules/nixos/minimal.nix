@@ -41,12 +41,6 @@
     cleanOnBoot = true;
   };
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=50M
-    RuntimeMaxUse=20M
-    MaxRetentionSec=1week
-  '';
-
   environment.defaultPackages = lib.mkForce [ ];
   programs.nano.enable = false;
 
