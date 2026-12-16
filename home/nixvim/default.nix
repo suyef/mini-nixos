@@ -167,48 +167,6 @@
         };
       };
 
-      codecompanion = {
-        enable = true;
-        settings = {
-          strategies = {
-            chat.adapter = "anthropic";
-            inline.adapter = "anthropic";
-            agent.adapter = "anthropic";
-          };
-          adapters = {
-            http = {
-              anthropic = lib.nixvim.mkRaw ''
-                function()
-                  return require("codecompanion.adapters").extend("anthropic", {
-                    env = {
-                      api_key = "ANTHROPIC_API_KEY",
-                    },
-                  })
-                end
-              '';
-              openai = lib.nixvim.mkRaw ''
-                function()
-                  return require("codecompanion.adapters").extend("openai", {
-                    env = {
-                      api_key = "OPENAI_API_KEY",
-                    },
-                  })
-                end
-              '';
-              gemini = lib.nixvim.mkRaw ''
-                function()
-                  return require("codecompanion.adapters").extend("gemini", {
-                    env = {
-                      api_key = "GEMINI_API_KEY",
-                    },
-                  })
-                end
-              '';
-            };
-          };
-        };
-      };
-
       fzf-lua = {
         enable = true;
         keymaps = {
