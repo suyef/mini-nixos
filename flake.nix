@@ -49,7 +49,6 @@
     }@inputs:
     let
       system = "x86_64-linux";
-      host = "minimal";
       user = "dev";
       stateVersion = "25.11";
 
@@ -58,6 +57,58 @@
         overlays = [ self.overlays.default ];
         config.allowUnfree = true;
       };
+
+      mkHost =
+        host:
+        nixpkgs.lib.nixosSystem {
+          inherit system;
+          specialArgs = {
+            inherit
+              inputs
+              user
+              host
+              stateVersion
+              ;
+          };
+
+          modules = [
+            {
+              nixpkgs.overlays = [ self.overlays.default ];
+              nixpkgs.config.allowUnfree = true;
+            }
+
+            stylix.nixosModules.stylix
+
+            ./hosts/default/hardware-configuration.nix
+            ./hosts/default/configuration.nix
+
+            ./modules/nixos/minimal.nix
+            ./modules/nixos/power.nix
+            ./modules/nixos/networking.nix
+            ./modules/nixos/x11.nix
+            ./modules/nixos/theme.nix
+
+            home-manager.nixosModules.home-manager
+            {
+              home-manager = {
+                useGlobalPkgs = true;
+                useUserPackages = true;
+                backupFileExtension = "bak";
+                extraSpecialArgs = {
+                  inherit
+                    inputs
+                    user
+                    stateVersion
+                    ;
+                };
+                sharedModules = [
+                  nixvim.homeModules.nixvim
+                ];
+                users.${user} = import ./home;
+              };
+            }
+          ];
+        };
     in
     {
       overlays.default = final: _prev: {
@@ -76,54 +127,12 @@
           ;
       };
 
-      nixosConfigurations.${host} = nixpkgs.lib.nixosSystem {
-        inherit system;
-        specialArgs = {
-          inherit
-            inputs
-            user
-            host
-            stateVersion
-            ;
-        };
-
-        modules = [
-          {
-            nixpkgs.overlays = [ self.overlays.default ];
-            nixpkgs.config.allowUnfree = true;
-          }
-
-          stylix.nixosModules.stylix
-
-          ./hosts/default/hardware-configuration.nix
-          ./hosts/default/configuration.nix
-
-          ./modules/nixos/minimal.nix
-          ./modules/nixos/power.nix
-          ./modules/nixos/networking.nix
-          ./modules/nixos/x11.nix
-          ./modules/nixos/theme.nix
-
-          home-manager.nixosModules.home-manager
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              backupFileExtension = "bak";
-              extraSpecialArgs = {
-                inherit
-                  inputs
-                  user
-                  stateVersion
-                  ;
-              };
-              sharedModules = [
-                nixvim.homeModules.nixvim
-              ];
-              users.${user} = import ./home;
-            };
-          }
-        ];
+      nixosConfigurations = rec {
+        tpad = mkHost "tpad";
+        default = tpad;
+        minimal = mkHost "minimal";
+        nixos = mkHost "nixos";
+        tuna = mkHost "tuna";
       };
 
       devShells.${system} = {

@@ -67,9 +67,9 @@ An ultra-minimal, battery- and memory-optimized NixOS Flake template configured 
 
 4. **Build and switch**:
    ```bash
-   sudo nixos-rebuild switch --flake .#minimal
+   sudo nixos-rebuild switch --flake .#tpad
    ```
-   *(Replace `minimal` if you changed `host` in `flake.nix`.)*
+   *(Available attributes: `tpad`, `default`, `minimal`, `nixos`, `tuna` — add your own hostname under `nixosConfigurations` in `flake.nix` if using bare `--flake .`.)*
 
 5. **Set your user password** (on a fresh install):
    ```bash

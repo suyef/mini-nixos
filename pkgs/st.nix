@@ -7,6 +7,7 @@
   fontconfig,
   freetype,
   harfbuzz,
+  imlib2,
   src,
 }:
 
@@ -60,17 +61,20 @@ stdenv.mkDerivation {
     fontconfig
     freetype
     harfbuzz
+    imlib2
   ];
+
+  NIX_CFLAGS_COMPILE = "-Wno-unused-result";
 
   postPatch = ''
     ${enablePatchScript}
 
-    # Uncomment required st-flexipatch build flags for enabled patches
     sed -i -E \
-      -e 's/^#(LIGATURES_C|LIGATURES_H|LIGATURES_INC|LIGATURES_LIBS|SIXEL_C|XRENDER)/\1/' \
+      -e 's/^#[[:space:]]*(HBINC|HBLIBS|LIGATURES_[A-Z]+|SIXEL_[A-Z]+|IMLIB2[A-Z_]*|XRENDER[A-Z_]*|BOXDRAW[A-Z_]*)/\1/' \
       -e 's|^X11INC = .*|X11INC = ${xorg.libX11.dev}/include|' \
       -e 's|^X11LIB = .*|X11LIB = ${xorg.libX11.out}/lib|' \
       config.mk
+    echo 'LIBS += -lImlib2 -lXrender' >> config.mk
 
     sed -i -E \
       -e 's|^static char \*font = .*;|static char *font = "Iosevka Custom:pixelsize=15:antialias=true:autohint=true";|' \
