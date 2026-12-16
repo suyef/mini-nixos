@@ -8,17 +8,15 @@
 
 {
   boot.loader = {
-    limine = {
+    grub = {
       enable = true;
+      device = "/dev/sda";
       efiSupport = false;
-      biosSupport = true;
-      biosDevice = "/dev/sda";
-      maxGenerations = 5;
-      extraConfig = ''
-        remember_last_entry: yes
-      '';
+      configurationLimit = 5;
+      gfxmodeBios = "1280x800,1440x900,auto";
+      splashImage = null;
     };
-    timeout = 2;
+    timeout = 3;
   };
 
   networking.hostName = host;
