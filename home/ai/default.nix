@@ -4,6 +4,9 @@
   home.packages = with pkgs; [
     claude-code
     opencode
+    codex 
+    antigravity-cli
+    herdr
     aider-chat
     aichat
     uv
