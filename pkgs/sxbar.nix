@@ -27,11 +27,12 @@ stdenv.mkDerivation {
   NIX_CFLAGS_COMPILE = "-I${freetype.dev}/include/freetype2";
 
   postPatch = ''
-    substituteInPlace Makefile \
-      --replace-warn "-I/usr/X11R6/include" "" \
-      --replace-warn "-I/usr/X11R6/include/freetype2" "" \
-      --replace-warn "-I/usr/include/freetype2" "" \
-      --replace-warn "-L/usr/X11R6/lib" ""
+    sed -i -E \
+      -e 's|-I/usr/X11R6/include/freetype2||g' \
+      -e 's|-I/usr/include/freetype2||g' \
+      -e 's|-I/usr/X11R6/include||g' \
+      -e 's|-L/usr/X11R6/lib||g' \
+      Makefile
   '';
 
   makeFlags = [
